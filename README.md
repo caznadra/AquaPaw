@@ -48,7 +48,7 @@ Kontext
 
 ## Idéer Visualisering
 
-![AquaPawStat.pdf](https://github.com/user-attachments/files/35860436/AquaPawStat.pdf
+![AquaPawStat.pdf](https://github.com/user-attachments/files/35860436/AquaPawStat.pdf)
 
 Stapeldiagram med grönt spann, vilket visar ett flexibelt område när vattennivån kan variera i.
 
