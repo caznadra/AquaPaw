@@ -103,7 +103,7 @@ Vissa husdjur kan leka med vattnet, vilket kan orsaka spill och påverka mätnin
 
 ### 3. Visualisering av kunskapen ut till målgruppen
 
-
+---
 
 ## Avslutning
 
