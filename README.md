@@ -73,24 +73,35 @@ Kontext
 
 ## Eventuella hinder och lösningar
 
-- ### 1) Flera husdjur: 
+### Flera husdjur: 
 
 Vi fokuserar först på ett husdjur. Att ha flera husdjur som dricker ur samma skål kan vara ett problem, eftersom man inte vet vilket djur som har druckit vatten och hur mycket.
 
-- ### Lösning: 
+-  Lösning: 
 
 RFID-teknik (Radio Frequency Identification) kan användas för att identifiera olika husdjur och registtrera deras individuella vattenförbrukning.
 
 ---
-- ### 2) Mätning: 
+### Mätning: 
 
 Vissa husdjur kan leka med vattnet, vilket kan orsaka spill och påverka mätningen. Det kan leda till felaktiga värden.
  
- - ### Lösning:
+ - Lösning:
 
  Filtrering av mätdata kan minska påverkan från spill och felaktiga mätvärden.
 
 ---
+
+## Tidsplanering
+
+### 1. Sensor, konstruktion & kommunikation
+
+### 2. Bygga upp i HTML
+
+### 3. Visualisering av kunskapen ut till målgruppen
+
+
+
 ## Avslutning
 
 AquaPaw. Påminner dig om när vattent minskar och ger dig insikter i husdjurets vattenvanor, nu- och framtid.
