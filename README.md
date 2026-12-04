@@ -10,14 +10,7 @@ Därför har vi valt att utveckla AquaPaw, ett smart system som med hjälp av se
 AquaPaw ska göra det enklare för djurägare att hålla koll på sina husdjurs vattenvanor och upptäcka eventuella avvikelser.
 
 ---
-## Agenda
-1. **Inledning** - Presentation av AquaPaw.
-2. **Syfte & Målgrupp** - Varför vi skapar produkten och vem den riktar sig till.
-3. **Mål** - Vad vi vill uppnå med projektet.
-4. **Sensor** - Vilken teknik vi använder.
-5. **Fördelar** - Vilka möjligheter och fördelar produkten ger.
-6. **Eventuella hinder** - Utmaningar under projektets gång.
-7. **Avslutning** - Sammanfattning av projekt.
+
 ## Syfte och målgrupp
 
 Syfte
@@ -51,16 +44,26 @@ Kontext
 
 ![Bild på vattennivåsensor](https://www.electrokit.com/resource/unJ0/HDN/M8rOZh28K7/quick/ca/5f/8698_liquid-level-sensor_l_1_5.jpg)
 
+---
+
 ## Idéer Visualisering
 
-![AquaPawStat.pdf](https://github.com/user-attachments/files/35860436/AquaPawStat.pdf)
+![AquaPawStat.pdf](https://github.com/user-attachments/files/35860436/AquaPawStat.pdf
+
+Stapeldiagram med grönt spann, vilket visar ett flexibelt område när vattennivån kan variera i.
+
+---
+
 
 ![AquaPawStat2.pdf](https://github.com/user-attachments/files/35860445/AquaPawStat2.pdf)
 
+Stapeldiagram med ett precist snitt på vad djurets förväntade vattenintag bör ligga på.
+
+---
+
 ![AquaPawStat3.pdf](https://github.com/user-attachments/files/35860450/AquaPawStat3.pdf)
 
-
-
+Cirkeldiagram med en markering för dagligt intag. 
 
 ---
 ## Fördelar
