@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPaw - Djurets profil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Profile form -->
+        <section id="profileForm">
+
+            <h1>Välj djurtyp</h1>
+
+            <div class="animal-selection">
+                <label>
+                    <input type="radio" name="animal" value="Hund" required>
+                    Hund
+                </label>
+
+                <label>
+                    <input type="radio" name="animal" value="Katt">
+                    Katt
+                </label>
+            </div>
+
+            <h2>Lägg till profilbild</h2>
+            <input type="file" id="photo" accept="image/*">
+
+            <div class="profile-field">
+                <label for="name">Namn</label>
+                <input type="text" id="name" placeholder="Djurens namn" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="breed">Ras</label>
+                <input type="text" id="breed" placeholder="Ange ras">
+            </div>
+
+            <div class="profile-field">
+                <label for="age">Ålder</label>
+                <input type="number" id="age" placeholder="Ålder i år" min="0" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="weight">Vikt (kg)</label>
+                <input type="number" id="weight" placeholder="Vikt i kg" min="0.1" step="0.1" required>
+            </div>
+
+            <button type="button" onclick="saveProfile()">Spara</button>
+
+            <p class="tip">
+                Tips!<br>
+                Du kan alltid uppdatera informationen senare under djurets profil.
+            </p>
+
+        </section>
+
+
+        <!-- Saved profile -->
+        <section id="savedProfile" hidden>
+
+            <h1>Din profil</h1>
+
+            <h2 id="savedAnimal"></h2>
+
+            <img id="savedPhoto" alt="Profilbild" hidden width="150">
+
+            <p>Namn: <span id="savedName"></span></p>
+            <p>Ras: <span id="savedBreed"></span></p>
+            <p>Ålder: <span id="savedAge"></span></p>
+            <p>Vikt: <span id="savedWeight"></span> kg</p>
+
+            <button type="button" onclick="editProfile()">
+                Ändra profil
+            </button>
+
+            <button type="button" onclick="goToHome()">
+                Gå till hemsidan
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // Save the animal's information
+        function saveProfile() {
+
+            const animal = document.querySelector(
+                'input[name="animal"]:checked'
+            );
+
+            const name = document.getElementById("name").value;
+            const breed = document.getElementById("breed").value;
+            const age = document.getElementById("age").value;
+            const weight = document.getElementById("weight").value;
+            const photo = document.getElementById("photo").files[0];
+
+            if (!animal || !name || !age || !weight) {
+                alert("Fyll i alla obligatoriska fält!");
+                return;
+            }
+
+            const profile = {
+                animal: animal.value,
+                name: name,
+                breed: breed,
+                age: age,
+                weight: weight
+            };
+
+            // Save profile in browser storage
+            localStorage.setItem(
+                "aquaPawProfile",
+                JSON.stringify(profile)
+            );
+
+            if (photo) {
+                const reader = new FileReader();
+
+                reader.onload = function () {
+                    localStorage.setItem("aquaPawPhoto", reader.result);
+                    showProfile();
+                };
+
+                reader.readAsDataURL(photo);
+            } else {
+                localStorage.removeItem("aquaPawPhoto");
+                showProfile();
+            }
+        }
+
+
+        // Display saved information
+        function showProfile() {
+
+            const profile = JSON.parse(
+                localStorage.getItem("aquaPawProfile")
+            );
+
+            if (!profile) return;
+
+            document.getElementById("profileForm").hidden = true;
+            document.getElementById("savedProfile").hidden = false;
+
+            document.getElementById("savedAnimal").textContent = profile.animal;
+            document.getElementById("savedName").textContent = profile.name;
+            document.getElementById("savedBreed").textContent = profile.breed || "Ej angiven";
+            document.getElementById("savedAge").textContent = profile.age + " år";
+            document.getElementById("savedWeight").textContent = profile.weight;
+
+            const savedPhoto = document.getElementById("savedPhoto");
+            const photo = localStorage.getItem("aquaPawPhoto");
+
+            if (photo) {
+                savedPhoto.src = photo;
+                savedPhoto.hidden = false;
+            } else {
+                savedPhoto.hidden = true;
+            }
+        }
+
+
+        // Edit the saved profile
+        function editProfile() {
+
+            const profile = JSON.parse(
+                localStorage.getItem("aquaPawProfile")
+            );
+
+            document.querySelector(
+                'input[name="animal"][value="' + profile.animal + '"]'
+            ).checked = true;
+
+            document.getElementById("name").value = profile.name;
+            document.getElementById("breed").value = profile.breed;
+            document.getElementById("age").value = profile.age;
+            document.getElementById("weight").value = profile.weight;
+
+            document.getElementById("profileForm").hidden = false;
+            document.getElementById("savedProfile").hidden = true;
+        }
+
+
+        // Open the home page
+        function goToHome() {
+            window.location.href = "index.html";
+        }
+
+
+        // Check if a profile already exists
+        window.onload = function () {
+            if (localStorage.getItem("aquaPawProfile")) {
+                showProfile();
+            }
+        };
+
+    </script>
+
+</body>
+</html>
