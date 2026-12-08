@@ -3,6 +3,7 @@
 <html lang="sv">
 
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AquaPaw - Min profil</title>
@@ -10,20 +11,28 @@
 
 <body>
 
-    <header>
+    <header class="brand-header">  
         <h1>Min profil</h1>
         <p>AquaPaw 🐾</p>
     </header>
 
-    <main>
+    <main class="profile-container">
 
-        <section>
+        <div class="pet-profile">
+    <img src="atti.jpg" alt="Attis foto">
+    <div>
+        <h2>Atti</h2>
+        <p>Bengal • 3 år</p>
+    </div>
+</div>
+
+        <section class="profile-header">
             <h2>Mina husdjur</h2>
             <p>🐱 Atti</p>
             <p>Min lilla vän ❤️</p>
         </section>
 
-        <section>
+        <section class="profile-info">
             <h2>Information om mitt husdjur</h2>
 
             <p>Djur: Katt</p>
@@ -33,7 +42,7 @@
             <p>Vikt: 6,0 kg</p>
         </section>
 
-        <section>
+        <section class="water-info">
             <h2>Dagligt vattenbehov</h2>
             <p>250 ml per dag</p>
         </section>
@@ -47,7 +56,7 @@
 
     </main>
 
-    <nav>
+    <nav class="nav">
         <a href="index.html">Hem</a>
         <a href="statistik.html">Statistik</a>
         <a href="notiser.html">Notiser</a>
