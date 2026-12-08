@@ -1,0 +1,42 @@
+ body {
+    background-color: #006C67;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 88px;
+    padding: 16px;
+    color: #fff;
+    background-color: #006C67;
+    text-align: center;
+}
+.brand-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.nav-bar {
+    color: #003844;
+}
+.nav-item {
+    padding-right: 2px;
+    padding-left: 2px;
+    flex: 1 1 0;
+    max-width: 80px;
+}
+.nav-pills .nav-link.active{
+    background-color: #006C67;
+}
+.nav{
+    background-color: #003844;
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+}
