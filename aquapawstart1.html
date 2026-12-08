@@ -17,15 +17,24 @@
     <i class="fa-solid fa-paw" aria-hidden="true"></i>
     <h1>AquaPaw</h1>
   </header>
-  <div class="chart-container">
-    <canvas id="myChart"></canvas>
-  </div>
+  <main class="dashboard-content">
+    <section class="progress-container" aria-label="Vattenpåminnelse">
+      <p class="progress-message">Snart dags att fylla på vattenskålen</p>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0"
+          aria-valuemax="100">25%</div>
+      </div>
+    </section>
+    <div class="chart-container">
+      <canvas id="myChart"></canvas>
+    </div>
+  </main>
   <ul class="nav nav-pills fixed-bottom justify-content-center">
     <li class="nav-item">
       <a class="nav-link active" href="aquapawstart1.html"><i class="fa-solid fa-house"></i></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link active" href="Profil-aquapaw.html"><i class="fa-solid fa-circle-user"></i></a>
+      <a class="nav-link active" href="#"><i class="fa-solid fa-circle-user"></i></a>
     </li>
     <li class="nav-item">
       <a class="nav-link active" href="#"><i class="fa-solid fa-chart-simple"></i></a>
@@ -47,18 +56,18 @@
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
   <script>
     const ctx = document.getElementById("myChart");
-    const myType = "bar";
-      const myLabels = ["Dagligt intag"];
-      const myValues = [230,];
-      const myChartConfig = {
-        type: myType,
-        data: {
-          labels: myLabels,
-          datasets: [{ data: myValues }]
-        },
-        options: {}
-      };
-      new Chart(ctx, myChartConfig);
+    const myType = "doughnut";
+    const myLabels = ["Dagligt intag"];
+    const myValues = [230,];
+    const myChartConfig = {
+      type: myType,
+      data: {
+        labels: myLabels,
+        datasets: [{ data: myValues }]
+      },
+      options: {}
+    };
+    new Chart(ctx, myChartConfig);
   </script>
 </body>
 
