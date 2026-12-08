@@ -9,6 +9,7 @@
     integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
   <link rel="stylesheet" href="CSS/aquapawstart1.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
   <title>AquaPaw</title>
 </head>
 
@@ -19,9 +20,9 @@
   </header>
   <main class="dashboard-content">
     <section class="progress-container" aria-label="Vattenpåminnelse">
-      <p class="progress-message">Snart dags att fylla på vattenskålen</p>
-      <div class="progress">
-        <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0"
+      <p class="progress-message">Snart dags att fylla på vattenskålen!</p>
+      <div class="progress" style="height: 17px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0"
           aria-valuemax="100">25%</div>
       </div>
     </section>
@@ -55,17 +56,51 @@
     crossorigin="anonymous"></script>
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
   <script>
+    Chart.register(ChartDataLabels);
     const ctx = document.getElementById("myChart");
     const myType = "doughnut";
-    const myLabels = ["Dagligt intag"];
-    const myValues = [230,];
+    const myLabels = ["Dagligt intag", "Kvar till mål"];
+    const myValues = [230, 70];
     const myChartConfig = {
       type: myType,
       data: {
         labels: myLabels,
-        datasets: [{ data: myValues }]
+        datasets: [{
+          data: myValues,
+          backgroundColor: ["#F194B4", "#E5E1DD"]
+        }]
       },
-      options: {}
+      options: {
+        plugins: {
+          legend: {
+            labels: {
+              color: "#003844",
+              font: {
+                family: "Arial",
+                size: 13
+              }
+            }
+          },
+          tooltip: {
+            titleFont: {
+              family: "Arial",
+            },
+            bodyFont: {
+              family: "Arial"
+            }
+          },
+          datalabels: {
+            anchor: "center",
+            align: "center",
+            color: (context) => context.dataIndex === 0 ? "#fff" : "#003844",
+            font: {
+              family: "Arial",
+              weight: "bold"
+            },
+            formatter: (value) => `${value} ml`
+          }
+        }
+      }
     };
     new Chart(ctx, myChartConfig);
   </script>
