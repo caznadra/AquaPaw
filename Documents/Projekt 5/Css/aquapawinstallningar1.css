@@ -2,6 +2,19 @@
     background-color: #006C67;
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
+ main > h3,
+ main > h6,
+ .accordion > h6 {
+     color: #fff;
+ }
+ .settings-accordion .card-header .btn-link {
+     color: #006C67;
+     font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+     font-weight: 600;
+ }
+ .settings-accordion .card-body {
+     font-family: Verdana, sans-serif;
+ }
 .brand-header {
     display: flex;
     align-items: center;
