@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!--script src="https://cdn.jsdelivr.net/npm/chart.js"></script-->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+ <link rel="stylesheet" href="oversikt notiser CSS/oversikt.css">
+</head>
+
+<body>
+  <header class="brand-header">
+    <i class="fa-solid fa-paw" aria-hidden="true"></i>
+    <h1>AquaPaw</h1>
+  </header>
+ <div class="oversikt-rubrik">
+    <h2>Översikt</h2>
+    <p>Håll koll på ditt husdjurs vattenintag</p>
+  <div class="intag-container">
+
+    <div class="intag-box">
+      <i class="fa-solid fa-droplet vatten-ikon"></i>
+        <h3>Nuvarande intag</h3>
+        <h2>180 ml</h2>
+        <p>Idag</p>
+    </div>
+
+    <div class="intag-box">
+       <div class="intag-box">
+       <i id="trendIkon" class="fa-solid fa-arrow-trend-up intag-ikon"></i>
+       <h3>Veckojämförelse</h3>
+       <h2 id="procent">+12 %</h2>
+    <p id="trendText">Mer än förra veckan</p>
+</div>
+    </div>
+  </div>
+</div>
+<div class="senaste-intag">
+    <h3>Senaste vattenintag</h3>
+
+    <table>
+        <tr>
+            <th>Datum</th>
+            <th>Tid</th>
+            <th>Mängd</th>
+        </tr>
+
+        <tr>
+            <td>Idag</td>
+            <td>18:30</td>
+            <td>45 ml</td>
+        </tr>
+
+        <tr>
+            <td>Idag</td>
+            <td>14:15</td>
+            <td>60 ml</td>
+        </tr>
+
+        <tr>
+            <td>Idag</td>
+            <td>09:20</td>
+            <td>75 ml</td>
+        </tr>
+    </table>
+</div>
+  <div class="chart-container">
+    <div class="vecko-navigation">
+        <button id="foregaendeVecka">❮</button>
+        <h3 id="vecka">Vecka 50</h3>
+        <button id="nastaVecka">❯</button>
+    </div>
+
+    <canvas id="myChart"></canvas>
+    <div class="diagram-forklaring">
+    <div class="forklaring-item">
+        <span class="fargprick vattenintag"></span>
+        <span>Vattenintag</span>
+    </div>
+
+    <div class="forklaring-item">
+        <span class="fargprick referensomrade"></span>
+        <span>Referensområde</span>
+    </div>
+</div>
+  </div>
+  <ul class="nav nav-pills fixed-bottom justify-content-center">
+    <li class="nav-item">
+      <a class="nav-link active" href="aquapawstart1.html"><i class="fa-solid fa-house"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="Profil-aquapaw.html"><i class="fa-solid fa-circle-user"></i></a>
+    </li>
+    <li class="nav-item">
+     <a class="nav-link active" href="#"><i class="fa-solid fa-chart-simple aktiv-oversikt"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-bell"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-gear"></i></a>
+    </li>
+  </ul>
+   <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+  <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
+
+  <div style="width: 500px; height: 200px">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById("myChart");
+    const myType = "bar";
+    const myLabels = ["MÅN", "TIS", "ONS", "TOR", "FRE", "LöR", "SÖN"];
+    const myValues = [200, 160, 175, 200, 150, 155, 180];
+
+    const myChartConfig = {
+      type: myType,
+      data: {
+        labels: myLabels,
+        datasets:[{
+    label: 'Vattenintag ml',
+    data: myValues,
+    backgroundColor: '#8D7DBD',
+    borderRadius: 4
+}]
+      },
+      options: {
+        plugins: {
+        annotation: {
+            annotations: {
+                referensomrade: {
+                    type: 'box',
+                    yMin: 100,
+                    yMax: 250,
+                    backgroundColor: 'rgba(0, 107, 104, 0.15)',
+                    borderColor: '#006B68',
+                    borderWidth: 1,
+                    drawTime:'beforeDatasetsDraw'
+                }
+            }
+        }
+    },
+    scales: {
+        y: {
+            min: 0,
+            max: 300,
+            ticks: {
+                stepSize: 50
+            }
+        }
+    }
+}
+    };
+    new Chart(ctx, myChartConfig);
+    let dennaVecka = 175;
+let forraVecka = 156;
+
+let skillnad = Math.round(
+    (dennaVecka - forraVecka) / forraVecka * 100
+);
+if (skillnad > 0) {
+    document.getElementById("procent").textContent = "+" + skillnad + " %";
+
+    document.getElementById("trendText").textContent = "Mer än förra veckan";
+
+    document.getElementById("trendIkon").className = "fa-solid fa-arrow-trend-up intag-ikon";
+
+} else if (skillnad < 0) {
+    document.getElementById("procent").textContent = skillnad + " %";
+
+    document.getElementById("trendText").textContent = "Mindre än förra veckan";
+
+    document.getElementById("trendIkon").className = "fa-solid fa-arrow-trend-down intag-ikon";
+
+} else {
+    document.getElementById("procent").textContent = "0 %";
+
+    document.getElementById("trendText").textContent = "Oförändrat intag";
+
+    document.getElementById("trendIkon").className = "fa-solid fa-minus intag-ikon";
+}
+  </script>
+</body>
+</html>
