@@ -49,7 +49,7 @@ body {
     min-height: 48px;
 }
 .dashboard-content {
-    width: min(500px, calc(100% - 32px));
+    width: min(400px, calc(100% - 32px));
     margin: 3mm auto auto;
 }
 .chart-container {
