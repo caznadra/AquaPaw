@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Test ProgressChart</title>
+    <title>Test ÖversiktChart</title>
     <style>
         * {
             margin: 0;
@@ -37,8 +37,7 @@
             width: 700px;
             padding: 20px;
             border-radius: 20px;
-            border: solid 3px rgba(54, 162, 235, 1);
-            background: white;
+            background: #fbf3ea;
         }
     </style>
 </head>
@@ -54,27 +53,27 @@
     <script>
         // setup 
         const data = {
-            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            labels: ['Mån', 'Tis', 'Ons', 'Tors', 'Fre', 'Lör', 'Sön'],
             datasets: [{
-                label: 'Weekly Sales',
-                data: [18, 12, 6, 9, 12, 3, 9],
+                label: 'Mängd konsumerat',
+                data: [271, 282, 236, 350, 300, 267, 254],
                 borderColor: [
-                    'rgba(255, 26, 104, 0.2)',
                     'rgba(54, 162, 235, 0.2)',
-                    'rgba(255, 206, 86, 0.2)',
-                    'rgba(75, 192, 192, 0.2)',
-                    'rgba(153, 102, 255, 0.2)',
-                    'rgba(255, 159, 64, 0.2)',
-                    'rgba(0, 0, 0, 0.2)'
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)'
                 ],
                 backgroundColor: [
-                    'rgba(255, 26, 104, 1)',
                     'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)',
-                    'rgba(0, 0, 0, 1)'
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)'
                 ],
                 borderWidth: 0,
                 borderSkipped: false,
@@ -112,9 +111,19 @@
 
                     // bakgrunds färg till progressbar
                     ctx.beginPath();
-                    ctx.fillStyle = data.datasets [0].borderColor[index];
+                    ctx.fillStyle = data.datasets[0].borderColor[index];
                     ctx.fillRect(left, y.getPixelForValue(index) - (barHeight / 2), width, barHeight)
                 })
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x } } = chart;
+                const rangeStart = x.getPixelForValue(240);
+                const rangeEnd = x.getPixelForValue(360);
+
+                ctx.save();
+                ctx.fillStyle = 'rgba(46, 204, 113, 0.25)';
+                ctx.fillRect(rangeStart, chartArea.top, rangeEnd - rangeStart, chartArea.height);
+                ctx.restore();
             }
 
         }
@@ -131,6 +140,8 @@
                 },
                 scales: {
                     x: {
+                        min: 0,
+                        max: 450,
                         grid: {
                             display: false,
                             drawBorder: false
