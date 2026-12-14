@@ -1,0 +1,84 @@
+body {
+    background-color: #006C67;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 88px;
+    padding: 16px;
+    color: #fff;
+    background-color: #006C67;
+    text-align: center;
+}
+.brand-header h1 {
+    margin: 0;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 37px;
+}
+.fa-solid, .fa-paw{
+    font-size: 30px;
+}
+.nav-bar {
+    color: #003844;
+}
+.nav-item {
+    padding-right: 2px;
+    padding-left: 2px;
+    flex: 1 1 0;
+    max-width: 80px;
+}
+.nav-pills .nav-link.active{
+    background-color: #006C67;
+}
+.nav{
+    background-color: #003844;
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+}
+.dashboard-content {
+    width: min(400px, calc(100% - 32px));
+    margin: 3mm auto auto;
+}
+.chart-container {
+    position: relative;
+    width: min(240px, 100%);
+    aspect-ratio: 1;
+    height: auto;
+    margin: 12px 0 0;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #FBF3EA;
+    border-radius: 7px;
+}
+.progress-container {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: #FBF3EA;
+    border-radius: 7px;
+}
+.progress-message {
+    margin: 0 0 12px;
+    color: #003844;
+}
+.progress-container .progress {
+    height: 12px;
+    margin-bottom: 0;
+}
+.progress-container .progress-bar {
+    background-color: #8E7DBE;
+}
