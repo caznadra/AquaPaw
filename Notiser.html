@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <link rel="stylesheet" href="CSS/aquapawstart1.css">
+  <link rel="stylesheet" href="CSS/aquapawstart1.css">
+  <link rel="stylesheet" href="oversikt notiser CSS/notiser.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <title>AquaPaw</title>
+</head>
+<body>
+  <header class="brand-header">
+    <i class="fa-solid fa-paw" aria-hidden="true"></i>
+    <h1>AquaPaw</h1>
+  </header>
+  <main class="dashboard-content">
+
+    <section class="notification-header">
+        <h2>Notiser</h2>
+        <p>Håll koll på viktiga händelser</p>
+    </section>
+<section id="notification-list">
+
+  <div class="notification-top">
+    <h3 class="notification-date">Idag</h3>
+    <button class="mark-read" type="button" disabled>
+        Markera alla som lästa
+    </button>
+</div> 
+
+    <div class="notification-group">
+
+        <article class="notification-card">
+            <div class="notification-icon">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+
+            <div class="notification-text">
+                <h4>Lågt vattenintag</h4>
+                <p>Ditt husdjur har druckit mindre än vanligt.</p>
+                <small>För 5 minuter sedan</small>
+            </div>
+
+            <span class="unread-dot"></span>
+        </article>
+
+        <article class="notification-card">
+            <div class="notification-icon">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+
+            <div class="notification-text">
+                <h4>Sensor frånkopplad</h4>
+                <p>Kontrollera sensoranslutningen.</p>
+                <small>För 30 minuter sedan</small>
+            </div>
+        </article>
+
+    </div>
+
+    <h3 class="notification-date">Igår</h3>
+
+    <div class="notification-group">
+
+        <article class="notification-card">
+            <div class="notification-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="notification-text">
+                <h4>Vattenmål uppnått</h4>
+                <p>Ditt husdjur har nått sitt dagliga vattenmål.</p>
+                <small>18:30</small>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+<div class="empty-notifications" id="empty-notifications" hidden>
+
+    <i class="fa-solid fa-bell"></i>
+
+    <h3>Inga notiser ännu</h3>
+
+    <p>Här visas viktiga händelser om ditt husdjurs vattenintag.</p>
+
+</div>
+</main>
+  <ul class="nav nav-pills fixed-bottom justify-content-center">
+    <li class="nav-item">
+      <a class="nav-link active" href="aquapawstart1.html"><i class="fa-solid fa-house"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-circle-user"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-chart-simple"></i></a>
+    </li>
+     <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-bell"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="#"><i class="fa-solid fa-gear"></i></a>
+    </li>
+  </ul>
+   <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+  <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
+<script src="notiser.js"></script>
+</body>
+</html>

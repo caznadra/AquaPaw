@@ -38,7 +38,6 @@ Kontext
 ## Mål
 
  Underlätta vardagen och bidra till en bättre hälsokoll. 
- Medhjälp av en notifikation kan användaren bli meddelad om när det är dags att fylla på vatten skålen och om en förändring skett av djurets vattenintag. Förändringen ska kunna ses genom ett grafiskt diagram när användaren kan se djurets rekommenderade mål för vattenintag. Tabellen ska visas i tabell och tid. Standards vyn ska vara en veckoöversikt men möjlighet att kunna gå tillbaka i tiden och se hur det varit. 
 
  
 
@@ -77,27 +76,6 @@ Cirkeldiagram med en markering för dagligt intag.
 - Minskad oro kring husdjurets hälsa.  
 - Möjlighet att upptäcka hälsoproblem tidigare.  
 - En enklare och tryggare vardag. 
----
-
-## Eventuella hinder och lösningar
-
-### Flera husdjur: 
-
-Vi fokuserar först på ett husdjur. Att ha flera husdjur som dricker ur samma skål kan vara ett problem, eftersom man inte vet vilket djur som har druckit vatten och hur mycket.
-
--  Lösning: 
-
-RFID-teknik (Radio Frequency Identification) kan användas för att identifiera olika husdjur och registtrera deras individuella vattenförbrukning.
-
----
-### Mätning: 
-
-Vissa husdjur kan leka med vattnet, vilket kan orsaka spill och påverka mätningen. Det kan leda till felaktiga värden.
- 
- - Lösning:
-
- Filtrering av mätdata kan minska påverkan från spill och felaktiga mätvärden.
-
 ---
 
 ## Tidsplanering
