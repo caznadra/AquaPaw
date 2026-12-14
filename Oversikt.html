@@ -24,20 +24,25 @@
   <div class="intag-container">
 
     <div class="intag-box">
-      <i class="fa-solid fa-droplet vatten-ikon"></i>
+     <div class="overview-icon water-icon">
+    <i class="fa-solid fa-droplet"></i>
+</div>
         <h3>Nuvarande intag</h3>
         <h2>180 ml</h2>
         <p>Idag</p>
     </div>
 
-    <div class="intag-box">
-       <div class="intag-box">
-       <i id="trendIkon" class="fa-solid fa-arrow-trend-up intag-ikon"></i>
-       <h3>Veckojämförelse</h3>
-       <h2 id="procent">+12 %</h2>
-    <p id="trendText">Mer än förra veckan</p>
-</div>
+   <div class="intag-box weekly-box">
+
+    <div class="overview-icon trend-icon">
+        <i id="trendIkon" class="fa-solid fa-arrow-trend-up"></i>
     </div>
+
+    <h3>Veckojämförelse</h3>
+    <h2 id="procent">+12 %</h2>
+    <p id="trendText">Mer än förra veckan</p>
+
+</div>
   </div>
 </div>
 <div class="senaste-intag">
@@ -191,5 +196,6 @@ if (skillnad > 0) {
     document.getElementById("trendIkon").className = "fa-solid fa-minus intag-ikon";
 }
   </script>
+  
 </body>
 </html>

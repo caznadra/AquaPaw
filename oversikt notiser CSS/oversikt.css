@@ -1,0 +1,244 @@
+body {
+    background-color: #006C67;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 88px;
+    padding: 16px;
+    color: #fff;
+    background-color: #006C67;
+    text-align: center;
+}
+.brand-header h1 {
+    margin: 0;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 37px;
+}
+.fa-solid, .fa-paw{
+    font-size: 30px;
+}
+.nav-bar {
+    color: #003844;
+}
+.nav-item {
+    padding-right: 2px;
+    padding-left: 2px;
+    flex: 1 1 0;
+    max-width: 80px;
+}
+.nav-pills .nav-link.active{
+    background-color: #006C67;
+}
+.nav{
+    background-color: #003844;
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+}
+.dashboard-content {
+    width: min(500px, calc(100% - 32px));
+    margin: 3mm auto auto;
+}
+.chart-container {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    aspect-ratio: 1;
+    height: auto;
+    margin: 20px auto;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #FBF3EA;
+    border-radius: 7px;
+}
+.progress-container {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: #FBF3EA;
+    border-radius: 7px;
+}
+.progress-message {
+    margin: 0 0 12px;
+    color: #003844;
+}
+.progress-container .progress {
+    height: 12px;
+    margin-bottom: 0;
+}
+.progress-container .progress-bar {
+    background-color: #8E7DBE;
+}
+.oversikt-rubrik {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.intag-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.intag-box {
+    background-color: #F7F1E8;
+    color: #003642;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+    color: #129b96;
+}
+
+.intag-box h3 {
+    font-size: 16px;
+}
+
+.intag-box h2 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.intag-box p {
+    font-size: 14px;
+    color: gray;
+}
+.vecko-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.vecko-navigation button {
+    background-color: #003642;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.vecko-navigation h3 {
+    font-size: 18px;
+    color: #129b96;
+    margin: 0;
+}
+.diagram-forklaring {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.forklaring-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #003642;
+    font-size: 14px;
+}
+
+.fargprick {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.vattenintag {
+    background-color: #8D7DBD;
+}
+
+.referensomrade {
+    background-color: rgba(0, 107, 104, 0.35);
+}
+.senaste-intag {
+    background-color: #F7F1E8;
+    color: #003642;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.senaste-intag h3 {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.senaste-intag table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.senaste-intag th,
+.senaste-intag td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #D8D5CF;
+}
+.aktiv-oversikt {
+    color: #8D7DBD;
+}
+.intag-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.overview-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.overview-icon i,
+.overview-icon svg {
+    font-size: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.water-icon {
+    background-color: #E7F2F1;
+    color: #006C67;
+}
+
+.trend-icon {
+    background-color: #EDE8F7;
+    color: #8D7DBD;
+}
+
+.weekly-box h3,
+.weekly-box h2 {
+    color: #7461AB;
+}
