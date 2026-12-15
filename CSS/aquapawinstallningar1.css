@@ -29,6 +29,7 @@ main.container {
  }
  .card-header {
     background-color:#FBF3EA;
+    border-radius: 7px;
  }
 .brand-header {
     display: flex;
