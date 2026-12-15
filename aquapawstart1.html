@@ -55,14 +55,23 @@
     integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
     crossorigin="anonymous"></script>
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
+  <script> src="test.mosquitto.org"></script>
   <script>
+    const topic = "MDU/AquaPaw";
+    const status = document.getElementById("status");
+    const message = document.getElementById("message");
+
+    const client = mqtt.connect("wss://test.mosquitto.org:1883/mqtt", {
+      clientId: `
+    })
+
     Chart.register(ChartDataLabels);
     const ctx = document.getElementById("myChart");
     const myType = "doughnut";
     const minValue = 0;
     const maxValue = 450;
     const currentValue = 230;
-    const myLabels = ["Dagligt intag", "Kvar till max"];
+    const myLabels = ["Dagligt intag", "Kvar till mål"];
     const myValues = [currentValue - minValue, maxValue - currentValue];
     const myChartConfig = {
       type: myType,
