@@ -22,7 +22,7 @@
     <section class="progress-container" aria-label="Vattenpåminnelse">
       <p class="progress-message">Snart dags att fylla på vattenskålen!</p>
       <div class="progress" style="height: 17px;">
-        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 25%;"
+        <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 25%;"
           aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
       </div>
     </section>
@@ -57,14 +57,6 @@
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
   <script> src="test.mosquitto.org"></script>
   <script>
-    const topic = "MDU/AquaPaw";
-    const status = document.getElementById("status");
-    const message = document.getElementById("message");
-
-    const client = mqtt.connect("wss://test.mosquitto.org:1883/mqtt", {
-      clientId: `
-    })
-
     Chart.register(ChartDataLabels);
     const ctx = document.getElementById("myChart");
     const myType = "doughnut";
