@@ -13,7 +13,7 @@ body {
     gap: 12px;
     min-height: 88px;
     padding: 16px;
-    color: #fff;
+    color: #FBF3EA;
     background-color: #006C67;
     text-align: center;
 }
@@ -85,7 +85,7 @@ body {
 }
 .oversikt-rubrik {
     text-align: center;
-    color: white;
+    color: #FBF3EA;
     margin-top: 20px;
     margin-bottom: 20px;
 }
@@ -199,7 +199,7 @@ body {
     text-align: center;
     border-bottom: 1px solid #D8D5CF;
 }
-.aktiv-oversikt {
+.aktiv {
     color: #8D7DBD;
 }
 .intag-box {

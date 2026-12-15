@@ -13,7 +13,7 @@ body {
     gap: 12px;
     min-height: 88px;
     padding: 16px;
-    color: #fff;
+    color: #FBF3EA;
     background-color: #006C67;
     text-align: center;
 }
@@ -35,19 +35,8 @@ body {
     max-width: 80px;
 }
 .nav-pills .nav-link.active{
-    background-color: #002a35;
+    background-color:#006C67;
     color: #fff;
-    box-shadow: inset 0 -3px 0 #7de0d4;
-}
-#bottom-nav .nav-link:not(.active):hover {
-    background-color: transparent;
-}
-#bottom-nav .nav-link.active:hover {
-    background-color: #002a35;
-}
-#bottom-nav .nav-link:hover i,
-#bottom-nav .nav-link:hover svg {
-    color: #cca4f7;
 }
 .nav{
     background-color: #003844;
@@ -60,7 +49,6 @@ body {
     justify-content: center;
     min-height: 48px;
 }
-
 .dashboard-content {
     width: min(400px, calc(100% - 32px));
     margin: 3mm auto auto;
@@ -94,4 +82,7 @@ body {
 }
 .progress-container .progress-bar {
     background-color: #8E7DBE;
+}
+.aktiv {
+    color: #8D7DBD;
 }
