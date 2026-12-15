@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test ÖversiktChart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        .chartMenu {
+            width: 100vw;
+            height: 40px;
+            background: #1A1A1A;
+            color: rgba(54, 162, 235, 1);
+        }
+
+        .chartMenu p {
+            padding: 10px;
+            font-size: 20px;
+        }
+
+        .chartCard {
+            width: 100vw;
+            height: calc(100vh - 40px);
+            background: rgba(54, 162, 235, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chartBox {
+            width: 700px;
+            padding: 20px;
+            border-radius: 20px;
+            background: #fbf3ea;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chartCard">
+        <div class="chartBox">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+    <script>
+        // setup 
+        const data = {
+            labels: ['Mån', 'Tis', 'Ons', 'Tors', 'Fre', 'Lör', 'Sön'],
+            datasets: [{
+                label: 'Mängd konsumerat',
+                data: [271, 282, 236, 350, 300, 267, 254],
+                borderColor: [
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(54, 162, 235, 0.2)'
+                ],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(54, 162, 235, 1)'
+                ],
+                borderWidth: 0,
+                borderSkipped: false,
+                borderRadius: 5,
+                barPercentage: 0.4,
+                categoryPercentage: 0.8,
+            }]
+        };
+
+        // progressBar plugin block
+        const progressBar = {
+            id: 'progressBar',
+            beforeDatasetsDraw(chart, args, pluginOptions) {
+                const { ctx, chartArea: { top, bottom, left, right, width, height }, scales: { x, y } } = chart;
+
+                ctx.save();
+                const barHeight = height / y.ticks.length * data.datasets[0].barPercentage * data.datasets[0].categoryPercentage;
+
+                data.datasets[0].data.forEach((datapoint, index) => {
+                    // labeltext
+                    const fontSizeLabel = 12;
+                    ctx.font = '${fonstSizeLabel}px sans-aerif';
+                    ctx.fillStyle = 'rgba(102, 102, 102, 1)';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(data.labels[index], left, y.getPixelForValue(index) - fontSizeLabel - 5);
+
+                    // värdetext
+                    const fontSizeDatapoint = 15;
+                    ctx.font = 'bold ${fontSizeDatapoint}px sans-aerif';
+                    ctx.fillStyle = 'rgba(102, 102, 102, 1)';
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(datapoint, right, y.getPixelForValue(index) - fontSizeDatapoint - 5);
+
+                    // bakgrunds färg till progressbar
+                    ctx.beginPath();
+                    ctx.fillStyle = data.datasets[0].borderColor[index];
+                    ctx.fillRect(left, y.getPixelForValue(index) - (barHeight / 2), width, barHeight)
+                })
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x } } = chart;
+                const rangeStart = x.getPixelForValue(240);
+                const rangeEnd = x.getPixelForValue(360);
+
+                ctx.save();
+                ctx.fillStyle = 'rgba(46, 204, 113, 0.25)';
+                ctx.fillRect(rangeStart, chartArea.top, rangeEnd - rangeStart, chartArea.height);
+                ctx.restore();
+            }
+
+        }
+        // config 
+        const config = {
+            type: 'bar',
+            data,
+            options: {
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 450,
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            display: false
+                        }
+                    }
+                }
+            },
+            plugins: [progressBar]
+        };
+
+        // render init block
+        const myChart = new Chart(
+            document.getElementById('myChart'),
+            config
+        );
+
+        // Instantly assign Chart.js version
+        const chartVersion = document.getElementById('chartVersion');
+        chartVersion.innerText = Chart.version;
+    </script>
+
+</body>
+
+</html>
