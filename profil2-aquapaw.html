@@ -23,14 +23,14 @@
     <h2 class="profile-page-title">Min profil</h2>
 
     <section class="profile-card pet-profile mb-3" aria-labelledby="pet-name">
-      <img class="pet-photo" src="Atti.png" alt="Foto på Atti">
+      <img class="pet-photo" src="IMG/Atti.png" alt="Foto på Atti">
       <div>
         <h3 id="pet-name">Atti</h3>
         <p class="mb-0">Bengal <span aria-hidden="true">•</span> 3 år</p>
       </div>
     </section>
 
-   <!--section class="profile-card mb-3" aria-labelledby="pets-heading">
+    <!--section class="profile-card mb-3" aria-labelledby="pets-heading">
       <h3 id="pets-heading">Mina husdjur</h3>
       <p>🐱 Atti</p>
       <p class="mb-0">Min lilla vän ❤️</p>
@@ -39,12 +39,30 @@
     <section class="profile-card mb-3" aria-labelledby="pet-info-heading">
       <h3 id="pet-info-heading">Information om mitt husdjur</h3>
       <dl class="pet-details mb-0">
-        <div><dt>Djur</dt><dd>Katt</dd></div>
-        <div><dt>Ras</dt><dd>Bengal</dd></div>
-        <div><dt>Ålder</dt><dd>3 år</dd></div>
-        <div><dt>Kön</dt><dd>Hane</dd></div>
-        <div><dt>Kastrerad</dt><dd>Ja</dd></div>
-        <div><dt>Vikt</dt><dd>6,0 kg</dd></div>
+        <div>
+          <dt>Djur</dt>
+          <dd>Katt</dd>
+        </div>
+        <div>
+          <dt>Ras</dt>
+          <dd>Bengal</dd>
+        </div>
+        <div>
+          <dt>Ålder</dt>
+          <dd>3 år</dd>
+        </div>
+        <div>
+          <dt>Kön</dt>
+          <dd>Hane</dd>
+        </div>
+        <div>
+          <dt>Kastrerad</dt>
+          <dd>Ja</dd>
+        </div>
+        <div>
+          <dt>Vikt</dt>
+          <dd>6,0 kg</dd>
+        </div>
       </dl>
     </section>
 
@@ -56,21 +74,21 @@
 
   </main>
 
-  <ul id="bottom-nav" class="nav nav-pills fixed-bottom justify-content-center" role="navigation" aria-label="Huvudmeny">
+  <ul class="nav nav-pills fixed-bottom justify-content-center">
     <li class="nav-item">
-      <a class="nav-link" href="aquapawstart1.html" aria-label="Hem"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+      <a class="nav-link active" href="aquapawstart1.html"><i class="fa-solid fa-house"></i></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link active" href="profil2-aquapaw.html" aria-label="Profil" aria-current="page"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></a>
+      <a class="nav-link active" href="profil2-aquapaw.html"><i class="fa-solid fa-circle-user aktiv"></i></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#" aria-label="Statistik"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></a>
+      <a class="nav-link active" href="Oversikt.html"><i class="fa-solid fa-chart-simple"></i></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#" aria-label="Notiser"><i class="fa-solid fa-bell" aria-hidden="true"></i></a>
+      <a class="nav-link active" href="Notiser.html"><i class="fa-solid fa-bell"></i></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="aquapawinstallningar1.html" aria-label="Inställningar"><i class="fa-solid fa-gear" aria-hidden="true"></i></a>
+      <a class="nav-link active" href="aquapawinstallningar1.html"><i class="fa-solid fa-gear"></i></a>
     </li>
   </ul>
 
@@ -81,24 +99,6 @@
     integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
     crossorigin="anonymous"></script>
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
-  <script>
-    const navLinks = document.querySelectorAll("#bottom-nav .nav-link");
-   navLinks.forEach((link) => {
-      link.addEventListener("click", (event) => {
-        if (link.getAttribute("href") === "#") {
-          event.preventDefault();
-        }
-
-        navLinks.forEach((navLink) => {
-          navLink.classList.remove("active");
-          navLink.removeAttribute("aria-current");
-        });
-
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      });
-    });
-  </script>
-  </body>
+</body>
 
 </html>

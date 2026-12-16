@@ -13,7 +13,7 @@ body {
     gap: 12px;
     min-height: 88px;
     padding: 16px;
-    color: #fff;
+    color: #FBF3EA;
     background-color: #006C67;
     text-align: center;
 }
@@ -36,6 +36,7 @@ body {
 }
 .nav-pills .nav-link.active{
     background-color: #006C67;
+    color:#FBF3EA;
 }
 .nav{
     background-color: #003844;
@@ -49,12 +50,12 @@ body {
     min-height: 48px;
 }
 .dashboard-content {
-    width: min(500px, calc(100% - 32px));
+    width: min(400px, calc(100% - 32px));
     margin: 3mm auto auto;
 }
 .notification-header {
     text-align: center;
-    color: #fff;
+    color: #FBF3EA;
     margin-bottom: 30px;
 }
 
@@ -62,6 +63,7 @@ body {
     font-size: 30px;
     font-weight: 600;
     margin-bottom: 8px;
+    color:#FBF3EA;
 }
 
 .notification-header p {
@@ -69,14 +71,14 @@ body {
     margin: 0;
 }
 .notification-date {
-    color: #fff;
+    color: #FBF3EA;
     font-size: 17px;
     font-weight: 600;
     margin-bottom: 12px;
 }
 
 .notification-group {
-    background-color: #fff;
+    background-color: #FBF3EA;
     border-radius: 12px;
     padding: 18px;
     margin-bottom: 24px;
@@ -152,7 +154,7 @@ body {
 .mark-read {
     background: none;
     border: none;
-    color: white;
+    color: #FBF3EA;
     font-size: 13px;
     padding: 0;
 }.nav-link .fa-bell {
@@ -184,6 +186,9 @@ body {
 .notification-text {
     min-width: 0;
     overflow-wrap: anywhere;
+}
+.aktiv {
+    color: #8D7DBD;
 }
 
 @media (max-width: 480px) {

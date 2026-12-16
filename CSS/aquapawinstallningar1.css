@@ -1,11 +1,21 @@
  body {
     background-color: #006C67;
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+main.container {
+    width: min(400px, calc(100% - 32px));
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+    border-radius: 7px;
 }
  main > h3,
  main > h6,
  .accordion > h6 {
-     color: #fff;
+     color: #FBF3EA;
  }
  .settings-accordion .card-header .btn-link {
      color: #006C67;
@@ -14,6 +24,12 @@
  }
  .settings-accordion .card-body {
      font-family: Verdana, sans-serif;
+     background-color:#FBF3EA;
+     border-radius: 7px;
+ }
+ .card-header {
+    background-color:#FBF3EA;
+    border-radius: 7px;
  }
 .brand-header {
     display: flex;
@@ -22,13 +38,17 @@
     gap: 12px;
     min-height: 88px;
     padding: 16px;
-    color: #fff;
+    color: #FBF3EA;
     background-color: #006C67;
     text-align: center;
 }
 .brand-header h1 {
     margin: 0;
-    font-size: 1.5rem;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 37px;
+}
+.fa-solid, .fa-paw{
+    font-size: 30px;
 }
 .nav-bar {
     color: #003844;
@@ -52,4 +72,7 @@
     align-items: center;
     justify-content: center;
     min-height: 48px;
+}
+.aktiv {
+    color: #8D7DBD;
 }
