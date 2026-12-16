@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MQTT Subscriber</title>
+  </head>
+  <body>
+    <h1>MQTT Subscriber</h1>
+    <p>Topic: <code>MDU/Aquapaw</code></p>
+
+    <form id="connection-form">
+      <p>
+        <label for="broker-url">Broker WebSocket-adress:</label>
+        <input id="broker-url" type="url" placeholder="wss://broker.example:8084/mqtt" required>
+      </p>
+      <p>
+        <label for="username">Användarnamn (valfritt):</label>
+        <input id="username" autocomplete="username">
+      </p>
+      <p>
+        <label for="password">Lösenord (valfritt):</label>
+        <input id="password" type="password" autocomplete="current-password">
+      </p>
+      <button type="submit">Anslut</button>
+      <button id="disconnect-button" type="button" disabled>Koppla från</button>
+    </form>
+
+    <p id="status" role="status">Inte ansluten</p>
+    <h2>Senaste meddelandet</h2>
+    <pre id="message">Inga meddelanden ännu</pre>
+
+    <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
+    <script>
+      const topic = "MDU/Aquapaw";
+      const form = document.querySelector("#connection-form");
+      const status = document.querySelector("#status");
+      const message = document.querySelector("#message");
+      const disconnectButton = document.querySelector("#disconnect-button");
+      let client;
+      let lastError;
+
+      function disconnect() {
+        if (client) {
+          client.end(true);
+          client = undefined;
+        }
+        lastError = undefined;
+        form.querySelector('button[type="submit"]').disabled = false;
+        disconnectButton.disabled = true;
+        status.textContent = "Frånkopplad";
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        disconnect();
+
+        let brokerUrl;
+        try {
+          brokerUrl = new URL(document.querySelector("#broker-url").value);
+        } catch {
+          status.textContent = "Ange en giltig brokeradress.";
+          return;
+        }
+
+        if (!["ws:", "wss:"].includes(brokerUrl.protocol)) {
+          status.textContent = "Brokeradressen måste börja med ws:// eller wss://.";
+          return;
+        }
+
+        if (!window.mqtt) {
+          status.textContent = "MQTT-biblioteket kunde inte laddas.";
+          return;
+        }
+
+        status.textContent = "Ansluter…";
+        message.textContent = "Väntar på meddelanden…";
+        form.querySelector('button[type="submit"]').disabled = true;
+        disconnectButton.disabled = false;
+
+        const connection = window.mqtt.connect(brokerUrl.toString(), {
+          username: document.querySelector("#username").value || undefined,
+          password: document.querySelector("#password").value || undefined,
+          reconnectPeriod: 0
+        });
+        client = connection;
+
+        connection.on("connect", () => {
+          lastError = undefined;
+          connection.subscribe(topic, (error) => {
+            if (client !== connection) return;
+            status.textContent = error
+              ? `Kunde inte prenumerera: ${error.message}`
+              : `Ansluten och prenumererar på ${topic}`;
+          });
+        });
+
+        connection.on("message", (_topic, payload) => {
+          if (client === connection) message.textContent = payload.toString();
+        });
+
+        connection.on("error", (error) => {
+          if (client !== connection) return;
+          lastError = error.message;
+          status.textContent = `Anslutningsfel: ${lastError}`;
+        });
+
+        connection.on("close", () => {
+          if (client !== connection) return;
+          client = undefined;
+          form.querySelector('button[type="submit"]').disabled = false;
+          disconnectButton.disabled = true;
+          status.textContent = lastError ? `Anslutningsfel: ${lastError}` : "Frånkopplad";
+        });
+      });
+
+      disconnectButton.addEventListener("click", disconnect);
+    </script>
+  </body>
+</html>
