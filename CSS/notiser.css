@@ -259,3 +259,12 @@ body {
 .las-mer ul {
     padding-left: 20px;
 }
+/* Dölj tomma notisgrupper */
+.notification-group:not(:has(.notification-card)) {
+    display: none;
+}
+
+/* Dölj rubriker för tomma notisgrupper */
+.notification-date:has(+ .notification-group:not(:has(.notification-card))) {
+    display: none;
+}
