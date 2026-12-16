@@ -1,41 +1,40 @@
-
 // RANGE MAP – uppmätta värden från sensorn
 const rangeMap = [
-    { ml: 0, sensor: 15 },
-    { ml: 10, sensor: 152 },
-    { ml: 20, sensor: 195 },
-    { ml: 30, sensor: 220 },
-    { ml: 40, sensor: 256 },
-    { ml: 50, sensor: 280 },
-    { ml: 60, sensor: 305 },
-    { ml: 70, sensor: 330 },
-    { ml: 80, sensor: 344 },
-    { ml: 90, sensor: 355 },
-    { ml: 100, sensor: 365 },
-    { ml: 110, sensor: 370 },
-    { ml: 120, sensor: 377 },
-    { ml: 130, sensor: 385 },
-    { ml: 140, sensor: 389 },
-    { ml: 150, sensor: 394 },
-    { ml: 160, sensor: 400 },
-    { ml: 170, sensor: 408 },
-    { ml: 180, sensor: 415 },
-    { ml: 190, sensor: 422 },
-    { ml: 200, sensor: 425 },
-    { ml: 210, sensor: 428 },
-    { ml: 220, sensor: 433 },
-    { ml: 230, sensor: 438 },
-    { ml: 240, sensor: 441 },
-    { ml: 250, sensor: 446 },
-    { ml: 260, sensor: 452 },
-    { ml: 270, sensor: 457 },
-    { ml: 280, sensor: 460 },
-    { ml: 290, sensor: 469 },
-    { ml: 300, sensor: 474 }
+    { percentage: 0, sensor: 15 },
+    { percentage: 3, sensor: 152 },
+    { percentage: 7, sensor: 195 },
+    { percentage: 10, sensor: 220 },
+    { percentage: 13, sensor: 256 },
+    { percentage: 17, sensor: 280 },
+    { percentage: 20, sensor: 305 },
+    { percentage: 23, sensor: 330 },
+    { percentage: 27, sensor: 344 },
+    { percentage: 30, sensor: 355 },
+    { percentage: 33, sensor: 365 },
+    { percentage: 37, sensor: 370 },
+    { percentage: 40, sensor: 377 },
+    { percentage: 43, sensor: 385 },
+    { percentage: 47, sensor: 389 },
+    { percentage: 50, sensor: 394 },
+    { percentage: 53, sensor: 400 },
+    { percentage: 57, sensor: 408 },
+    { percentage: 60, sensor: 415 },
+    { percentage: 63, sensor: 422 },
+    { percentage: 67, sensor: 425 },
+    { percentage: 70, sensor: 428 },
+    { percentage: 73, sensor: 433 },
+    { percentage: 77, sensor: 438 },
+    { percentage: 80, sensor: 441 },
+    { percentage: 83, sensor: 446 },
+    { percentage: 87, sensor: 452 },
+    { percentage: 90, sensor: 457 },
+    { percentage: 93, sensor: 460 },
+    { percentage: 97, sensor: 469 },
+    { percentage: 100, sensor: 474 }
 ];
 
 // OMVANDLAR SENSORVÄRDE TILL MILLILITER
-function getMilliliters(sensorValue) {
+function getPercentage(sensorValue) {
 
     for (let i = 0; i < rangeMap.length - 1; i++) {
 
@@ -52,8 +51,8 @@ function getMilliliters(sensorValue) {
                 (upper.sensor - lower.sensor);
 
             const ml =
-                lower.ml +
-                ratio * (upper.ml - lower.ml);
+                lower.percentage +
+                ratio * (upper.percentage - lower.percentage);
 
             return ml;
         }
@@ -62,11 +61,10 @@ function getMilliliters(sensorValue) {
     return null;
 }
 
-
 // MQTT-ANSLUTNING
 const client = mqtt.connect("wss://test.mosquitto.org:8081/mqtt");
 
-const dailyGoal = 300;
+const dailyGoal = 100;
 const progressBar = document.getElementById("daily-progress");
 
 
@@ -98,7 +96,7 @@ client.on("message", function (topic, message) {
     }
 
     // Omvandla sensorvärdet till milliliter
-    const intake = getMilliliters(sensorValue);
+    const intake = getPercentage(sensorValue);
 
     if (intake === null) {
         console.warn("Sensorvärdet ligger utanför Range Map:", sensorValue);
@@ -121,10 +119,9 @@ client.on("message", function (topic, message) {
         String(Math.min(intake, dailyGoal))
     );
 
-    progressBar.textContent =
-        `${Math.round(intake)} ml / ${dailyGoal} ml`;
+    progressBar.textContent = `${Math.round(intake)} %`;
 
     // Visa värden i konsolen
     console.log("Sensorvärde:", sensorValue);
-    console.log("Uppmätt vattenmängd:", intake.toFixed(1), "ml");
+    console.log("Uppmätt vattenmängd:", intake.toFixed(1), "%");
 });
