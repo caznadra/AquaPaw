@@ -30,58 +30,22 @@
 
   <div class="notification-top">
     <h3 class="notification-date">Idag</h3>
-    <button class="mark-read" type="button" disabled>
+   <button class="mark-read" id="markeraLasta" type="button">
         Markera alla som lästa
     </button>
 </div> 
 
-    <div class="notification-group">
-
-        <article class="notification-card">
-            <div class="notification-icon">
-                <i class="fa-solid fa-droplet"></i>
-            </div>
-
-            <div class="notification-text">
-                <h4>Lågt vattenintag</h4>
-                <p>Ditt husdjur har druckit mindre än vanligt.</p>
-                <small>För 5 minuter sedan</small>
-            </div>
-
-            <span class="unread-dot"></span>
-        </article>
-
-        <article class="notification-card">
-            <div class="notification-icon">
-                <i class="fa-solid fa-wifi"></i>
-            </div>
-
-            <div class="notification-text">
-                <h4>Sensor frånkopplad</h4>
-                <p>Kontrollera sensoranslutningen.</p>
-                <small>För 30 minuter sedan</small>
-            </div>
-        </article>
-
+    <div class="notification-group" id="dagensNotiser">
     </div>
+   <h3 class="notification-date" id="igarRubrik">Igår</h3>
 
-    <h3 class="notification-date">Igår</h3>
+<div class="notification-group" id="igarNotiser">
+</div>
 
-    <div class="notification-group">
+<h3 class="notification-date" id="tidigareRubrik">Tidigare</h3>
 
-        <article class="notification-card">
-            <div class="notification-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-
-            <div class="notification-text">
-                <h4>Vattenmål uppnått</h4>
-                <p>Ditt husdjur har nått sitt dagliga vattenmål.</p>
-                <small>18:30</small>
-            </div>
-        </article>
-
-    </div>
+<div class="notification-group" id="tidigareNotiser">
+</div> 
 
 </section>
 <div class="empty-notifications" id="empty-notifications" hidden>
@@ -120,5 +84,7 @@
   <script src="https://kit.fontawesome.com/27e4c39432.js"></script>
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script src="sensor.js"></script>
+<script src="notiser.js"></script>
+
 </body>
 </html>

@@ -28,7 +28,7 @@
     <i class="fa-solid fa-droplet"></i>
 </div>
         <h3>Nuvarande intag</h3>
-        <h2>180 ml</h2>
+        <h2 id="dagensIntag">0 ml</h2>
         <p>Idag</p>
     </div>
 
@@ -39,8 +39,8 @@
     </div>
 
     <h3>Veckojämförelse</h3>
-    <h2 id="procent">+12 %</h2>
-    <p id="trendText">Mer än förra veckan</p>
+    <h2 id="procent">–</h2>
+    <p id="trendText">Väntar på historik</p>
 
 </div>
   </div>
@@ -49,29 +49,18 @@
     <h3>Senaste vattenintag</h3>
 
     <table>
+        <table>
+    <thead>
         <tr>
             <th>Datum</th>
             <th>Tid</th>
             <th>Mängd</th>
         </tr>
+    </thead>
 
-        <tr>
-            <td>Idag</td>
-            <td>18:30</td>
-            <td>45 ml</td>
-        </tr>
-
-        <tr>
-            <td>Idag</td>
-            <td>14:15</td>
-            <td>60 ml</td>
-        </tr>
-
-        <tr>
-            <td>Idag</td>
-            <td>09:20</td>
-            <td>75 ml</td>
-        </tr>
+    <tbody id="vattenTabell">
+    </tbody>
+</table>
     </table>
 </div>
   <div class="chart-container">
@@ -127,7 +116,7 @@
     const ctx = document.getElementById("myChart");
     const myType = "bar";
     const myLabels = ["MÅN", "TIS", "ONS", "TOR", "FRE", "LöR", "SÖN"];
-    const myValues = [200, 160, 175, 200, 150, 155, 180];
+    const myValues = [0, 0, 0, 0, 0, 0, 0];
 
     const myChartConfig = {
       type: myType,
@@ -167,9 +156,7 @@
     }
 }
     };
-    new Chart(ctx, myChartConfig);
-    let dennaVecka = 175;
-let forraVecka = 156;
+    const veckodiagram = new Chart(ctx, myChartConfig);
 
 let skillnad = Math.round(
     (dennaVecka - forraVecka) / forraVecka * 100
@@ -197,7 +184,8 @@ if (skillnad > 0) {
 }
   </script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
-<script src="sensor.js"></script>
+  <script src="sensor.js"></script>
+  <script src="notiser.js"></script>
   
 </body>
 </html>
