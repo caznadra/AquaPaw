@@ -33,7 +33,7 @@ const rangeMap = [
     { percentage: 100, sensor: 474 }
 ];
 
-// OMVANDLAR SENSORVÄRDE TILL MILLILITER
+// OMVANDLAR SENSORVÄRDE TILL PROCENT
 function getPercentage(sensorValue) {
 
     for (let i = 0; i < rangeMap.length - 1; i++) {
@@ -66,6 +66,25 @@ const client = mqtt.connect("wss://test.mosquitto.org:8081/mqtt");
 
 const dailyGoal = 100;
 const progressBar = document.getElementById("daily-progress");
+const progressMessage = document.getElementById("progress-message");
+
+function getWaterLevelMessage(percentage) {
+    const roundedPercentage = Math.round(percentage);
+
+    if (roundedPercentage <= 10) {
+        return `Vattenskålen är nästan tom – ${roundedPercentage} % kvar. Fyll på snart!`;
+    }
+
+    if (roundedPercentage <= 30) {
+        return `Det börjar bli lite vatten kvar – ${roundedPercentage} %.`;
+    }
+
+    if (roundedPercentage <= 70) {
+        return `Vattenskålen är ${roundedPercentage} % full.`;
+    }
+
+    return `Vattenskålen är välfylld – ${roundedPercentage} %.`;
+}
 
 
 // NÄR ANSLUTNINGEN LYCKAS
@@ -95,7 +114,7 @@ client.on("message", function (topic, message) {
         return;
     }
 
-    // Omvandla sensorvärdet till milliliter
+    // Omvandla sensorvärdet till procent
     const intake = getPercentage(sensorValue);
 
     if (intake === null) {
@@ -103,8 +122,8 @@ client.on("message", function (topic, message) {
         return;
     }
 
-    if (!progressBar) {
-        console.error("Progressbaren hittades inte.");
+    if (!progressBar || !progressMessage) {
+        console.error("Progressbaren eller vattennivåns text hittades inte.");
         return;
     }
 
@@ -119,7 +138,9 @@ client.on("message", function (topic, message) {
         String(Math.min(intake, dailyGoal))
     );
 
-    progressBar.textContent = `${Math.round(intake)} %`;
+    const roundedIntake = Math.round(intake);
+    progressBar.textContent = `${roundedIntake} %`;
+    progressMessage.textContent = getWaterLevelMessage(intake);
 
     // Visa värden i konsolen
     console.log("Sensorvärde:", sensorValue);

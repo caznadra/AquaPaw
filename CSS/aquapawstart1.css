@@ -53,16 +53,48 @@ body {
     width: min(400px, calc(100% - 32px));
     margin: 3mm auto auto;
 }
-.chart-container {
-    position: relative;
-    width: min(240px, 100%);
-    aspect-ratio: 1;
-    height: auto;
-    margin: 12px 0 0;
-    padding: 8px;
+.dashboard-panels {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+}
+.chart-container,
+.medication-container {
+    flex: 1 1 0;
+    min-width: 0;
     box-sizing: border-box;
     background-color: #FBF3EA;
     border-radius: 7px;
+}
+.chart-container {
+    position: relative;
+    aspect-ratio: 1;
+    height: auto;
+    margin: 0;
+    padding: 8px;
+}
+.medication-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 16px;
+    color: #003844;
+    text-align: center;
+}
+.medication-container .fa-pills {
+    margin-bottom: 12px;
+    color: #8E7DBE;
+    font-size: 28px;
+}
+.medication-container h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+.medication-container p {
+    margin: 0;
 }
 .progress-container {
     width: 100%;

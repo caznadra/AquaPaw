@@ -20,14 +20,21 @@
   </header>
   <main class="dashboard-content">
     <section class="progress-container" aria-label="Vattenpåminnelse">
-      <p class="progress-message">Snart dags att fylla på vattenskålen!</p>
+      <p id="progress-message" class="progress-message">Väntar på aktuell vattennivå...</p>
       <div class="progress" style="height: 17px;">
         <div id="daily-progress" class="progress-bar progress-bar-striped" role="progressbar" style="width: 0%;"
           aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0 %</div>
       </div>
     </section>
-    <div class="chart-container">
-      <canvas id="Dagligt"></canvas>
+    <div class="dashboard-panels">
+      <div class="chart-container">
+        <canvas id="Dagligt"></canvas>
+      </div>
+      <section class="medication-container" aria-labelledby="medication-title">
+        <i class="fa-solid fa-pills" aria-hidden="true"></i>
+        <h2 id="medication-title">Dags för Attis medicin?</h2>
+        <p>Kom ihåg att ge Atti sin medicin.</p>
+      </section>
     </div>
   </main>
   <ul class="nav nav-pills fixed-bottom justify-content-center">
@@ -60,11 +67,10 @@
       Chart.register(ChartDataLabels);
     const ctx = document.getElementById("Dagligt");
     const myType = "doughnut";
-    const minValue = 0;
-    const maxValue = 300;
-    const currentValue = 230;
-    const myLabels = ["Dagligt intag", "Kvar till mål"];
-    const myValues = [currentValue - minValue, maxValue - currentValue];
+    const maxValue = 100;
+    const currentValue = 77;
+    const myLabels = ["Mängd vatten konsumerat idag", "Mängd kvar till mål"];
+    const myValues = [currentValue, maxValue - currentValue];
     const myChartConfig = {
       type: myType,
       data: {
@@ -78,11 +84,12 @@
         plugins: {
           title: {
             display: true,
-            text: "Dagsintag",
+            text: "Dagens vattenintag",
             color: "#003844",
             font: {
               family: "Arial",
-              size: 14,
+              size: 16,
+              weight: "normal"
             }
           },
           legend: {
@@ -97,6 +104,9 @@
           },
           tooltip: {
             filter: (item) => item.dataIndex === 0,
+            callbacks: {
+              label: (item) => `${item.label}: ${Math.round(item.parsed)} %`
+            },
             titleFont: {
               family: "Arial",
             },
@@ -109,10 +119,9 @@
             align: "center",
             color: "#fff",
             font: {
-              family: "Arial",
-              weight: "bold"
+              family: "Arial"
             },
-            formatter: (value, context) => context.dataIndex === 0 ? `${value} ml` : ""
+            formatter: (value, context) => context.dataIndex === 0 ? `${Math.round(value)} %` : ""
           }
         }
       }
